@@ -37,6 +37,9 @@ android {
 
     flavorDimensions = ["store"]
 
+    def izzyStorePath = System.getenv('IZZY_RELEASE_STORE_FILE')
+    def izzyUnsignedRB = (izzyStorePath == 'RB')
+
     signingConfigs {
         playRelease {
             def storeFilePath = System.getenv('PLAY_RELEASE_STORE_FILE')
@@ -48,9 +51,8 @@ android {
             }
         }
         izzyRelease {
-            def storeFilePath = System.getenv('IZZY_RELEASE_STORE_FILE')
-            if (storeFilePath) {
-                storeFile file(storeFilePath)
+            if (izzyStorePath && !izzyUnsignedRB) {
+                storeFile file(izzyStorePath)
                 storePassword System.getenv('IZZY_RELEASE_STORE_PASSWORD')
                 keyAlias System.getenv('IZZY_RELEASE_KEY_ALIAS')
                 keyPassword System.getenv('IZZY_RELEASE_KEY_PASSWORD')
@@ -67,7 +69,9 @@ android {
         izzy {
             dimension "store"
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt', 'proguard-izzy.txt'
-            signingConfig = signingConfigs.izzyRelease
+            if (!izzyUnsignedRB) {
+                signingConfig = signingConfigs.izzyRelease
+            }
         }
     }
 
