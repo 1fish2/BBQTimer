@@ -15,7 +15,7 @@ android {
 
     defaultConfig {
         applicationId = "com.onefishtwo.bbqtimer"
-        versionCode = 27
+        versionCode = 28
         versionName = '5.1'
         minSdk = 24
         targetSdk = 37
@@ -62,19 +62,19 @@ android {
         play {
             dimension "store"
             isDefault = true
-            signingConfig signingConfigs.playRelease
+            signingConfig = signingConfigs.playRelease
         }
         izzy {
             dimension "store"
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.txt', 'proguard-izzy.txt'
-            signingConfig signingConfigs.izzyRelease
+            signingConfig = signingConfigs.izzyRelease
         }
     }
 
     buildTypes {
         debug {
             isDefault = true
-            signingConfig signingConfigs.debug
+            signingConfig = signingConfigs.debug
             // Enable StrictMode for debug builds
             buildConfigField "boolean", "ENABLE_STRICT_MODE", "true"
         }
@@ -104,6 +104,14 @@ android {
         unitTests {
             includeAndroidResources = true
         }
+    }
+}
+
+androidComponents {
+    beforeVariants(selector().withFlavor('store', 'izzy')) { variantBuilder ->
+        // Omit the Play-signed, encrypted dependency metadata from Izzy builds
+        variantBuilder.dependenciesInfo.includeInApk = false
+        variantBuilder.dependenciesInfo.includeInBundle = false
     }
 }
 
