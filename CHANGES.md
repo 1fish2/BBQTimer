@@ -4,11 +4,11 @@
 
 ### en-US
 
-* `izzy` APKs are created with optional code signing and without dependency metadata signed by Google Play.
+* Adapt the build configuration for IzzyOnDroid.
 
 ### de-DE
 
-* `izzy`-APKs werden mit optionaler Code-Signierung und ohne von Google Play signierte Abhängigkeitsmetadaten erstellt.
+* Build-Konfiguration für IzzyOnDroid angepasst..
 
 ## Release 5.1, versionCode 27, targetSdk 37 Android 17
 
